@@ -1,0 +1,196 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8f7f4;
+    color: #171717;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    height: 85px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 5px;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #171717;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.cart-button {
+    background: #171717;
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 650px;
+    background: #292929;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+}
+
+.hero-content p {
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(65px, 10vw, 125px);
+    line-height: 0.95;
+    margin: 25px 0 40px;
+    letter-spacing: -5px;
+}
+
+.shop-button {
+    display: inline-block;
+    background: white;
+    color: black;
+    text-decoration: none;
+    padding: 18px 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.collection {
+    padding: 100px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading p {
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.section-heading h2 {
+    font-size: 38px;
+    margin-top: 15px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product {
+    background: white;
+    padding-bottom: 25px;
+}
+
+.product img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    background: #e8e8e8;
+}
+
+.product h3 {
+    margin: 20px 15px 8px;
+    font-size: 15px;
+}
+
+.product p {
+    margin: 0 15px 15px;
+    color: #777;
+}
+
+.product button {
+    margin: 0 15px;
+    padding: 12px 20px;
+    background: #171717;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.about {
+    padding: 100px 10%;
+    text-align: center;
+    background: #eae8e3;
+}
+
+.about h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    max-width: 550px;
+    margin: auto;
+    line-height: 1.8;
+    color: #555;
+}
+
+footer {
+    background: #171717;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+footer h2 {
+    letter-spacing: 7px;
+    margin-bottom: 20px;
+}
+
+footer p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 15px;
+}
+
+@media (max-width: 700px) {
+    header {
+        padding: 15px 4%;
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 9px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 500px;
+    }
+}
