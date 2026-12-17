@@ -12,7 +12,7 @@ const products = [
     },
     {
         name: "VÉRANE Designer Shirt",
-        price: 85,
+        price: 35,
         image: "https://placehold.co/600x700/e8e8e8/222222?text=VERANE+SHIRT",
         },
   {
