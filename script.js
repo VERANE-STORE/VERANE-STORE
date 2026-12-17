@@ -1,25 +1,27 @@
 
 const products = [
-    {
-        name: "VÉRANE Essential Hoodie",
-        price: 120,
-        image: "https://placehold.co/600x700/e8e8e8/222222?text=VERANE+HOODIE"
-    },
-    {
-        name: "VÉRANE Signature Tracksuit",
-        price: 145,
-        image: "https://placehold.co/600x700/e8e8e8/222222?text=VERANE+TRACKSUIT"
-    },
-    {
-        name: "VÉRANE Designer Shirt",
-        price: 35,
-        image: "https://placehold.co/600x700/e8e8e8/222222?text=VERANE+SHIRT",
-        },
+    const products = [
+  {
+    name: "VÉRANE Essential Hoodie",
+    price: 120,
+    image: "hoodie.jpg"
+  },
+  {
+    name: "VÉRANE Signature Tracksuit",
+    price: 145,
+    image: "tracksuit.jpg"
+  },
+  {
+    name: "VÉRANE Designer Shirt",
+    price: 35,
+    image: "shirt.jpg"
+  },
   {
     name: "VÉRANE Joggers",
     price: 85,
-    image: "https://placehold.co/600x700/e8e8e8/222222?text=VERANE+JOGGERS"
+    image: "joggers.jpg"
   }
+];
     }
 ];
 
