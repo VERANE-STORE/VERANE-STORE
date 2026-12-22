@@ -356,3 +356,10 @@ img:hover { transform:scale(1.03); }
 .hero h1, .hero p, .hero span { color:#111; }
 .hero a, .hero button { background:#111; color:#fff; }
 .logo img { display:block; height:42px; width:auto; transform:none; }
+/* VÉRANE PRODUCT IMAGE FIX */
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
