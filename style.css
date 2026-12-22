@@ -350,3 +350,8 @@ button { background:#111; color:#fff; border:1px solid #111; padding:14px 28px; 
 button:hover { background:transparent; color:#111; }
 img { max-width:100%; transition:transform .5s; }
 img:hover { transform:scale(1.03); }
+.hero { display:flex; flex-direction:column; justify-content:flex-start; align-items:center; text-align:center; padding:0 0 60px; min-height:0; height:auto; background:#f7f6f4; }
+.hero::before, .hero::after { display:none; }
+.hero .hero-banner { display:block; width:100%; height:auto; margin-bottom:40px; transform:none; }
+.hero h1, .hero p, .hero span { color:#111; }
+.hero a, .hero button { background:#111; color:#fff; }
