@@ -1,16 +1,23 @@
+
 // ===============================
 // VÉRANE STORE - script.js
 // ===============================
 
 // ---------- PRODUCTS ----------
 const products = [
-  { id: "hoodie",    name: "VÉRANE Essential Hoodie",    price: 120, image: "hoodie.jpg" },
+  { id: "hoodie", name: "VÉRANE Essential Hoodie", price: 120, image: "hoodie.jpg" },
   { id: "tracksuit", name: "VÉRANE Signature Tracksuit", price: 145, image: "tracksuit.jpg" },
-  { id: "shirt",     name: "VÉRANE Designer Shirt",      price: 35,  image: "shirt.jpg" },
-  { id: "joggers",   name: "VÉRANE Joggers",             price: 85,  image: "joggers.jpg" },
-  { id: "mens-cardigan",     name: "VÉRANE Men's Black Cardigan (Pre-order)",  price: 225, image: "mens-cardigan.jpeg" },
-  { id: "womens-cardigan",   name: "VÉRANE Women's Pink Cardigan (Pre-order)", price: 225, image: "womens-cardigan.jpeg" },
-  { id: "storm-windbreaker", name: "VÉRANE STORM Windbreaker (Pre-order)",     price: 165, image: "storm-windbreaker.jpeg" }
+  { id: "shirt", name: "VÉRANE Designer Shirt", price: 35, image: "shirt.jpg" },
+  { id: "joggers", name: "VÉRANE Joggers", price: 85, image: "joggers.jpg" },
+
+  { id: "mens-cardigan", name: "VÉRANE Men's Black Cardigan (Pre-order)", price: 225, image: "mens-cardigan.jpeg" },
+  { id: "womens-cardigan", name: "VÉRANE Women's Pink Cardigan (Pre-order)", price: 225, image: "womens-cardigan.jpeg" },
+  { id: "storm-windbreaker", name: "VÉRANE STORM Windbreaker (Pre-order)", price: 165, image: "storm-windbreaker.jpeg" },
+
+  // ---------- NEW PRODUCTS ----------
+  { id: "ice-shadow-glasses", name: "VÉRANE ICE SHADOW Glasses", price: 55, image: "ice-shadow-glasses.jpg" },
+  { id: "white-belt", name: "VÉRANE Signature White Belt", price: 65, image: "white-belt.jpg" },
+  { id: "edge-ice-blue-shorts", name: "VÉRANE EDGE Ice Blue Shorts", price: 60, image: "edge-ice-blue-shorts.jpg" }
 ];
 
 // ---------- CART STATE ----------
@@ -58,7 +65,6 @@ function displayProducts() {
   const container = document.getElementById("products");
   if (!container) return;
 
-  // "alt" uses double quotes, so apostrophes in names are safe
   container.innerHTML = products.map(product => `
     <div class="product-card">
       <div class="product-image">
