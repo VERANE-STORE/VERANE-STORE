@@ -355,3 +355,4 @@ img:hover { transform:scale(1.03); }
 .hero .hero-banner { display:block; width:100%; height:auto; margin-bottom:40px; transform:none; }
 .hero h1, .hero p, .hero span { color:#111; }
 .hero a, .hero button { background:#111; color:#fff; }
+.logo img { display:block; height:42px; width:auto; transform:none; }
