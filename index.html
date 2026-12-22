@@ -1,73 +1,213 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <meta name="description" content="VÉRANE is modern European designer streetwear: timeless silhouettes and elevated essentials.">
+
   <title>VÉRANE | European Designer Streetwear</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
 <script src="intro.js"></script>
 
   <!-- ===== HEADER ===== -->
   <header>
-  <div class="logo"><img src="header-logo.png" alt="VÉRANE"></div>
+
+    <a href="#home" class="logo">
+      <img src="header-logo.png" alt="VÉRANE">
+    </a>
 
     <nav aria-label="Main navigation">
       <a href="#home">Home</a>
-      <a href="#shop">Collection</a>
+      <a href="#winter">Winter</a>
+      <a href="#summer">Summer</a>
+      <a href="#accessories">Accessories</a>
       <a href="#about">About</a>
     </nav>
 
-    <button type="button" class="cart-button" onclick="showCart()" aria-label="Open shopping bag">
+    <button
+      type="button"
+      class="cart-button"
+      onclick="showCart()"
+      aria-label="Open shopping bag"
+    >
       BAG (<span id="cart-count">0</span>)
     </button>
+
   </header>
 
   <main>
 
     <!-- ===== HERO ===== -->
     <section class="hero" id="home">
-      <img src="banner.jpg" alt="VÉRANE" class="hero-banner">
+
+      <img
+        src="banner.jpg"
+        alt="VÉRANE European designer streetwear"
+        class="hero-banner"
+      >
+
       <div class="hero-content">
+
         <p>THE NEW EUROPEAN STANDARD</p>
+
         <h1>BEYOND<br>ORDINARY.</h1>
-        <a href="#shop" class="shop-button">EXPLORE COLLECTION</a>
+
+        <a href="#collections" class="shop-button">
+          EXPLORE COLLECTION
+        </a>
+
       </div>
+
     </section>
 
-    <!-- ===== COLLECTION ===== -->
-    <section class="collection" id="shop">
+
+    <!-- ===== COLLECTION INTRODUCTION ===== -->
+    <section class="collection" id="collections">
+
       <div class="section-heading">
-        <p>VÉRANE ESSENTIALS</p>
-        <h2>Latest Collection</h2>
+
+        <p>DISCOVER VÉRANE</p>
+
+        <h2>Our Collections</h2>
+
+        <p>
+          THREE WORLDS. ONE IDENTITY.
+        </p>
+
       </div>
 
-      <!-- Product cards are built by script.js. To add or edit products, change the list at the top of script.js -->
-      <div class="products" id="products">
-        <noscript>Please turn on JavaScript to see the collection.</noscript>
+      <div class="collection-categories">
+
+        <a href="#winter" class="category-link">
+          <span>01</span>
+          <h3>WINTER EDITION</h3>
+          <p>Elevated essentials for colder days.</p>
+          <span class="category-explore">EXPLORE COLLECTION →</span>
+        </a>
+
+        <a href="#summer" class="category-link">
+          <span>02</span>
+          <h3>SUMMER EDITION</h3>
+          <p>Contemporary silhouettes for warmer days.</p>
+          <span class="category-explore">EXPLORE COLLECTION →</span>
+        </a>
+
+        <a href="#accessories" class="category-link">
+          <span>03</span>
+          <h3>ACCESSORIES</h3>
+          <p>The finishing details of VÉRANE.</p>
+          <span class="category-explore">EXPLORE COLLECTION →</span>
+        </a>
+
       </div>
+
     </section>
+
+
+    <!-- ===== WINTER EDITION ===== -->
+    <section class="collection" id="winter">
+
+      <div class="section-heading">
+
+        <p>VÉRANE COLLECTION 01</p>
+
+        <h2>Winter Edition</h2>
+
+        <p>
+          REFINED COMFORT. TIMELESS DESIGN.
+        </p>
+
+      </div>
+
+      <div class="products" id="winter-products">
+        <!-- Winter products loaded by script.js -->
+      </div>
+
+    </section>
+
+
+    <!-- ===== SUMMER EDITION ===== -->
+    <section class="collection" id="summer">
+
+      <div class="section-heading">
+
+        <p>VÉRANE COLLECTION 02</p>
+
+        <h2>Summer Edition</h2>
+
+        <p>
+          LIGHTWEIGHT. DISTINCTIVE. ELEVATED.
+        </p>
+
+      </div>
+
+      <div class="products" id="summer-products">
+        <!-- Summer products loaded by script.js -->
+      </div>
+
+    </section>
+
+
+    <!-- ===== ACCESSORIES ===== -->
+    <section class="collection" id="accessories">
+
+      <div class="section-heading">
+
+        <p>VÉRANE COLLECTION 03</p>
+
+        <h2>Accessories</h2>
+
+        <p>
+          THE DETAILS MAKE THE DIFFERENCE.
+        </p>
+
+      </div>
+
+      <div class="products" id="accessories-products">
+        <!-- Accessories loaded by script.js -->
+      </div>
+
+    </section>
+
 
     <!-- ===== ABOUT ===== -->
     <section class="about" id="about">
+
       <h2>MORE THAN CLOTHING.</h2>
+
       <p>
         VÉRANE represents modern European design,
         timeless silhouettes and elevated streetwear.
+        Created for those who appreciate individuality,
+        quality and understated distinction.
       </p>
+
     </section>
 
   </main>
 
+
   <!-- ===== FOOTER ===== -->
   <footer>
+
     <h2>VÉRANE</h2>
+
     <p>DESIGNED FOR THE DIFFERENT.</p>
+
     <p>© 2026 VÉRANE. ALL RIGHTS RESERVED.</p>
+
   </footer>
 
+
+  <!-- ===== JAVASCRIPT ===== -->
   <script src="script.js"></script>
+
 </body>
 </html>
