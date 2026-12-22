@@ -1,3 +1,4 @@
+ @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Inter:wght@300;500&display=swap');
 
 /* ===============================
    VÉRANE STORE - style.css
@@ -342,4 +343,10 @@ footer p {
     transition-duration: 0.01ms !important;
   }
 }
- 
+ body { background:#f6f4f0; color:#111; font-family:Inter,sans-serif; font-weight:300; line-height:1.6; }
+h1,h2,h3 { font-family:'Cormorant Garamond',serif; font-weight:500; letter-spacing:.08em; }
+section { padding:80px 6%; }
+button { background:#111; color:#fff; border:1px solid #111; padding:14px 28px; text-transform:uppercase; letter-spacing:.15em; cursor:pointer; transition:.3s; }
+button:hover { background:transparent; color:#111; }
+img { max-width:100%; transition:transform .5s; }
+img:hover { transform:scale(1.03); }
