@@ -1,15 +1,15 @@
 
 // ============================================
-// VÉRANE STORE - script.js
+// VÉRANE STORE — SCRIPT.JS
 // ============================================
 
 
-// ---------- PRODUCTS ----------
+// ============================================
+// 1. PRODUCTS
+// ============================================
 
 const products = [
-
-  // ===== WINTER EDITION =====
-
+  // WINTER EDITION
   {
     id: "hoodie",
     name: "VÉRANE Essential Hoodie",
@@ -17,7 +17,6 @@ const products = [
     image: "hoodie.jpg",
     category: "winter"
   },
-
   {
     id: "tracksuit",
     name: "VÉRANE Signature Tracksuit",
@@ -25,7 +24,6 @@ const products = [
     image: "tracksuit.jpg",
     category: "winter"
   },
-
   {
     id: "joggers",
     name: "VÉRANE Joggers",
@@ -33,7 +31,6 @@ const products = [
     image: "joggers.jpg",
     category: "winter"
   },
-
   {
     id: "mens-cardigan",
     name: "VÉRANE Men's Black Cardigan (Pre-order)",
@@ -41,7 +38,6 @@ const products = [
     image: "mens-cardigan.jpeg",
     category: "winter"
   },
-
   {
     id: "womens-cardigan",
     name: "VÉRANE Women's Pink Cardigan (Pre-order)",
@@ -49,7 +45,6 @@ const products = [
     image: "womens-cardigan.jpeg",
     category: "winter"
   },
-
   {
     id: "storm-windbreaker",
     name: "VÉRANE STORM Windbreaker (Pre-order)",
@@ -58,9 +53,7 @@ const products = [
     category: "winter"
   },
 
-
-  // ===== SUMMER EDITION =====
-
+  // SUMMER EDITION
   {
     id: "shirt",
     name: "VÉRANE Designer Shirt",
@@ -68,7 +61,6 @@ const products = [
     image: "shirt.jpg",
     category: "summer"
   },
-
   {
     id: "edge-ice-blue-shorts",
     name: "VÉRANE EDGE Ice Blue Shorts",
@@ -77,9 +69,7 @@ const products = [
     category: "summer"
   },
 
-
-  // ===== ACCESSORIES =====
-
+  // NOIR ACCESSORIES
   {
     id: "ice-shadow-glasses",
     name: "VÉRANE ICE SHADOW Glasses",
@@ -87,7 +77,6 @@ const products = [
     image: "Ice Shadow Rimless Sunglasses.png",
     category: "accessories"
   },
-
   {
     id: "white-belt",
     name: "VÉRANE Signature White Belt",
@@ -95,121 +84,181 @@ const products = [
     image: "Luxury VR Monogram White Belt.png",
     category: "accessories"
   }
-
 ];
 
 
-// ---------- IMAGE PATHS ----------
+// ============================================
+// 2. COLLECTION NAVIGATION
+// ============================================
+
+const collectionIds = {
+  winter: "winter",
+  summer: "summer",
+  accessories: "accessories"
+};
+
+function openCollection(category) {
+  const selector = document.getElementById("collections");
+  const selectedId = collectionIds[category];
+
+  if (!selector || !selectedId) {
+    console.error("Collection selector or category not found:", category);
+    return;
+  }
+
+  const selectedCollection = document.getElementById(selectedId);
+
+  if (!selectedCollection) {
+    console.error("Collection section not found:", selectedId);
+    return;
+  }
+
+  selector.hidden = true;
+
+  Object.values(collectionIds).forEach(id => {
+    const section = document.getElementById(id);
+    if (section) section.hidden = true;
+  });
+
+  selectedCollection.hidden = false;
+
+  history.replaceState(null, "", "#" + category);
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+
+function backToCollections() {
+  const selector = document.getElementById("collections");
+
+  if (!selector) {
+    console.error("Collections selector not found.");
+    return;
+  }
+
+  Object.values(collectionIds).forEach(id => {
+    const section = document.getElementById(id);
+    if (section) section.hidden = true;
+  });
+
+  selector.hidden = false;
+
+  history.replaceState(null, "", "#collections");
+
+  selector.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+
+function restoreCollection() {
+  const category = window.location.hash.replace("#", "");
+
+  if (Object.prototype.hasOwnProperty.call(collectionIds, category)) {
+    openCollection(category);
+  }
+}
+
+
+// ============================================
+// 3. IMAGE PATHS
+// ============================================
 
 function getImagePath(filename) {
   return filename;
 }
 
 
-// ---------- CART STATE ----------
+// ============================================
+// 4. CART STATE
+// ============================================
 
 const CART_KEY = "verane-cart";
 
-let cart = loadCart();
+function getProduct(id) {
+  return products.find(product => product.id === id);
+}
+
 
 function loadCart() {
-
   try {
+    const savedCart = JSON.parse(localStorage.getItem(CART_KEY));
 
-    const saved = JSON.parse(localStorage.getItem(CART_KEY));
+    if (!Array.isArray(savedCart)) return [];
 
-    if (!Array.isArray(saved)) return [];
-
-    return saved.filter(item =>
-      getProduct(item.id) &&
-      Number.isInteger(item.qty) &&
-      item.qty > 0
-    );
-
+    return savedCart.filter(item => {
+      return (
+        item &&
+        getProduct(item.id) &&
+        Number.isInteger(item.qty) &&
+        item.qty > 0
+      );
+    });
   } catch (error) {
-
+    console.warn("Could not load saved cart:", error);
     return [];
-
   }
-
 }
+
+
+let cart = loadCart();
 
 
 function saveCart() {
-
   try {
-
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
-
   } catch (error) {
-
-    // Cart still works during the current visit.
-
+    console.warn("Could not save cart:", error);
   }
-
 }
 
 
-// ---------- PRODUCT HELPERS ----------
-
-function getProduct(id) {
-
-  return products.find(product => product.id === id);
-
-}
-
+// ============================================
+// 5. PRODUCT HELPERS
+// ============================================
 
 function formatPrice(amount) {
-
-  return "£" + amount.toFixed(2);
-
+  return "£" + Number(amount).toFixed(2);
 }
 
 
 function getCartCount() {
-
   return cart.reduce((sum, item) => sum + item.qty, 0);
-
 }
 
 
 function getCartTotal() {
-
   return cart.reduce((sum, item) => {
-
     const product = getProduct(item.id);
 
     return sum + (product ? product.price * item.qty : 0);
-
   }, 0);
-
 }
 
 
-// ---------- PRODUCT CARD ----------
+// ============================================
+// 6. PRODUCT CARDS
+// ============================================
 
 function createProductCard(product) {
-
   return `
-
     <div class="product-card">
-
       <div class="product-image">
-
         <img
           src="${getImagePath(product.image)}"
           alt="${product.name}"
           loading="lazy"
           onerror="this.style.visibility='hidden'"
         >
-
       </div>
 
       <h3>${product.name}</h3>
 
-      <p class="price">
-        ${formatPrice(product.price)}
-      </p>
+      <p class="price">${formatPrice(product.price)}</p>
 
       <button
         class="add-to-bag"
@@ -217,84 +266,73 @@ function createProductCard(product) {
       >
         ADD TO BAG
       </button>
-
     </div>
-
   `;
-
 }
 
 
-// ---------- DISPLAY COLLECTIONS ----------
+// ============================================
+// 7. DISPLAY COLLECTIONS
+// ============================================
 
 function displayCollection(category, containerId) {
-
   const container = document.getElementById(containerId);
 
-  if (!container) return;
+  if (!container) {
+    console.error("Product container not found:", containerId);
+    return;
+  }
 
-  const collectionProducts = products.filter(product =>
-    product.category === category
-  );
+  const collectionProducts = products.filter(product => {
+    return product.category === category;
+  });
 
   if (collectionProducts.length === 0) {
-
-    container.innerHTML = "<p>Collection coming soon.</p>";
-
+    container.innerHTML = `
+      <p class="empty-collection">Collection coming soon.</p>
+    `;
     return;
-
   }
 
   container.innerHTML = collectionProducts
     .map(product => createProductCard(product))
     .join("");
-
 }
 
 
 function displayProducts() {
-
   displayCollection("winter", "winter-products");
-
   displayCollection("summer", "summer-products");
-
   displayCollection("accessories", "accessories-products");
-
 }
 
 
-// ---------- CART ACTIONS ----------
+// ============================================
+// 8. CART ACTIONS
+// ============================================
 
 function addToCart(id) {
-
   const product = getProduct(id);
 
   if (!product) return;
 
-  const existing = cart.find(item => item.id === id);
+  const existingItem = cart.find(item => item.id === id);
 
-  if (existing) {
-
-    existing.qty += 1;
-
+  if (existingItem) {
+    existingItem.qty += 1;
   } else {
-
     cart.push({
       id: id,
       qty: 1
     });
-
   }
 
   refreshCart();
-
   showToast(product.name + " added to your bag");
-
 }
 
 
 function changeQty(id, change) {
-
   const item = cart.find(entry => entry.id === id);
 
   if (!item) return;
@@ -302,97 +340,75 @@ function changeQty(id, change) {
   item.qty += change;
 
   if (item.qty <= 0) {
-
     cart = cart.filter(entry => entry.id !== id);
-
   }
 
   refreshCart();
-
 }
 
 
 function removeFromCart(id) {
-
   cart = cart.filter(item => item.id !== id);
-
   refreshCart();
-
 }
 
 
 function clearCart() {
-
   cart = [];
-
   refreshCart();
-
 }
 
 
-// ---------- REFRESH CART ----------
+// ============================================
+// 9. REFRESH CART
+// ============================================
 
 function refreshCart() {
-
   saveCart();
-
   updateCartCount();
-
   renderCart();
-
 }
 
 
 function updateCartCount() {
-
   const counter = document.getElementById("cart-count");
 
   if (counter) {
-
     counter.textContent = getCartCount();
-
   }
-
 }
 
 
-// ---------- CART DRAWER ----------
+// ============================================
+// 10. CART DRAWER
+// ============================================
 
 function renderCart() {
-
   const list = document.getElementById("cart-items");
-
   const total = document.getElementById("cart-total");
-
   const footer = document.getElementById("cart-footer");
 
   if (!list || !total || !footer) return;
 
-
   if (cart.length === 0) {
-
-    list.innerHTML = '<p class="cart-empty">Your bag is empty.</p>';
+    list.innerHTML = `
+      <p class="cart-empty">Your bag is empty.</p>
+    `;
 
     footer.style.display = "none";
-
+    total.textContent = formatPrice(0);
     return;
-
   }
-
 
   footer.style.display = "block";
 
-
   list.innerHTML = cart.map(item => {
-
     const product = getProduct(item.id);
 
     if (!product) return "";
 
     return `
-
       <div class="cart-row">
-
         <img
           src="${getImagePath(product.image)}"
           alt="${product.name}"
@@ -400,145 +416,117 @@ function renderCart() {
         >
 
         <div class="cart-info">
-
-          <p class="cart-name">
-            ${product.name}
-          </p>
-
-          <p class="cart-price">
-            ${formatPrice(product.price)}
-          </p>
+          <p class="cart-name">${product.name}</p>
+          <p class="cart-price">${formatPrice(product.price)}</p>
 
           <div class="cart-qty">
-
             <button
               onclick="changeQty('${item.id}', -1)"
               aria-label="Decrease quantity"
-            >
-              −
-            </button>
+            >−</button>
 
             <span>${item.qty}</span>
 
             <button
               onclick="changeQty('${item.id}', 1)"
               aria-label="Increase quantity"
-            >
-              +
-            </button>
-
+            >+</button>
           </div>
-
         </div>
 
         <button
           class="cart-remove"
           onclick="removeFromCart('${item.id}')"
           aria-label="Remove item"
-        >
-          ✕
-        </button>
-
+        >✕</button>
       </div>
-
     `;
-
   }).join("");
 
-
   total.textContent = formatPrice(getCartTotal());
-
 }
 
 
-// ---------- OPEN / CLOSE CART ----------
+// ============================================
+// 11. OPEN / CLOSE CART
+// ============================================
 
 function showCart() {
-
   const drawer = document.getElementById("cart-drawer");
-
   const overlay = document.getElementById("cart-overlay");
 
   if (!drawer || !overlay) return;
 
-
   if (drawer.classList.contains("open")) {
-
     closeCart();
-
-  } else {
-
-    renderCart();
-
-    drawer.classList.add("open");
-
-    overlay.classList.add("open");
-
+    return;
   }
 
+  renderCart();
+  drawer.classList.add("open");
+  overlay.classList.add("open");
 }
 
 
 function closeCart() {
-
   const drawer = document.getElementById("cart-drawer");
-
   const overlay = document.getElementById("cart-overlay");
 
   if (drawer) drawer.classList.remove("open");
-
   if (overlay) overlay.classList.remove("open");
-
 }
 
 
-// ---------- CHECKOUT ----------
+// ============================================
+// 12. CHECKOUT
+// ============================================
 
 function checkout() {
-
   if (cart.length === 0) return;
 
   alert(
     "VÉRANE checkout is coming soon.\n\n" +
-    "Your total: " + formatPrice(getCartTotal())
+    "Your total: " +
+    formatPrice(getCartTotal())
   );
-
 }
 
 
-// ---------- TOAST MESSAGE ----------
+// ============================================
+// 13. TOAST NOTIFICATION
+// ============================================
 
-let toastTimer;
+let toastTimer = null;
 
 function showToast(message) {
-
   const toast = document.getElementById("toast");
 
   if (!toast) return;
 
   toast.textContent = message;
-
   toast.classList.add("show");
 
-  clearTimeout(toastTimer);
+  if (toastTimer) {
+    clearTimeout(toastTimer);
+  }
 
   toastTimer = setTimeout(() => {
-
     toast.classList.remove("show");
-
   }, 2200);
-
 }
 
 
-// ---------- BUILD CART INTERFACE ----------
+// ============================================
+// 14. BUILD CART INTERFACE
+// ============================================
 
 function buildCartUI() {
+  // Prevent duplicate cart interfaces.
+  if (document.getElementById("cart-drawer")) return;
 
   const style = document.createElement("style");
 
   style.textContent = `
-
     #cart-overlay {
       position: fixed;
       inset: 0;
@@ -726,89 +714,76 @@ function buildCartUI() {
       opacity: 1;
       transform: translate(-50%, 0);
     }
-
   `;
 
   document.head.appendChild(style);
 
-
   const ui = document.createElement("div");
 
   ui.innerHTML = `
-
     <div id="cart-overlay" onclick="closeCart()"></div>
 
-    <aside id="cart-drawer" aria-label="Shopping bag">
-
+    <aside
+      id="cart-drawer"
+      aria-label="Shopping bag"
+      aria-modal="true"
+    >
       <div class="cart-header">
-
         <span>YOUR BAG</span>
 
         <button
           onclick="closeCart()"
           aria-label="Close bag"
-        >
-          ✕
-        </button>
-
+        >✕</button>
       </div>
 
       <div id="cart-items"></div>
 
       <div id="cart-footer">
-
         <div class="cart-total-row">
-
           <span>TOTAL</span>
-
           <span id="cart-total">£0.00</span>
-
         </div>
 
         <button
           class="checkout-btn"
           onclick="checkout()"
-        >
-          CHECKOUT
-        </button>
+        >CHECKOUT</button>
 
         <button
           class="clear-btn"
           onclick="clearCart()"
-        >
-          CLEAR BAG
-        </button>
-
+        >CLEAR BAG</button>
       </div>
-
     </aside>
 
     <div id="toast"></div>
-
   `;
 
   document.body.appendChild(ui);
 
-
   document.addEventListener("keydown", event => {
-
     if (event.key === "Escape") {
-
       closeCart();
-
     }
-
   });
-
 }
 
 
-// ---------- START STORE ----------
+// ============================================
+// 15. START STORE
+// ============================================
 
-buildCartUI();
+function startStore() {
+  buildCartUI();
+  displayProducts();
+  updateCartCount();
+  renderCart();
+  restoreCollection();
+}
 
-displayProducts();
-
-updateCartCount();
-
-renderCart();
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", startStore);
+} else {
+  startStore();
+}

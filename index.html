@@ -1,11 +1,12 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="VÉRANE is modern European designer streetwear: timeless silhouettes and elevated essentials.">
+  <meta name="description" content="VÉRANE is modern European designer streetwear. Timeless silhouettes, elevated essentials and distinctive design.">
 
   <title>VÉRANE | European Designer Streetwear</title>
 
@@ -14,9 +15,11 @@
 
 <body>
 
-<script src="intro.js"></script>
+  <!-- INTRO ANIMATION -->
+  <script src="intro.js"></script>
 
-  <!-- ===== HEADER ===== -->
+
+  <!-- HEADER -->
   <header>
 
     <a href="#home" class="logo">
@@ -24,11 +27,13 @@
     </a>
 
     <nav aria-label="Main navigation">
+
       <a href="#home">Home</a>
-      <a href="#winter">Winter</a>
-      <a href="#summer">Summer</a>
-      <a href="#accessories">Accessories</a>
+
+      <a href="#collections">Collections</a>
+
       <a href="#about">About</a>
+
     </nav>
 
     <button
@@ -42,9 +47,11 @@
 
   </header>
 
+
   <main>
 
-    <!-- ===== HERO ===== -->
+
+    <!-- HERO -->
     <section class="hero" id="home">
 
       <img
@@ -57,7 +64,10 @@
 
         <p>THE NEW EUROPEAN STANDARD</p>
 
-        <h1>BEYOND<br>ORDINARY.</h1>
+        <h1>
+          BEYOND<br>
+          ORDINARY.
+        </h1>
 
         <a href="#collections" class="shop-button">
           EXPLORE COLLECTION
@@ -68,8 +78,8 @@
     </section>
 
 
-    <!-- ===== COLLECTION INTRODUCTION ===== -->
-    <section class="collection" id="collections">
+    <!-- COLLECTION SELECTOR -->
+    <section class="collection-selector" id="collections">
 
       <div class="section-heading">
 
@@ -77,42 +87,105 @@
 
         <h2>Our Collections</h2>
 
-        <p>
-          THREE WORLDS. ONE IDENTITY.
-        </p>
+        <p>THREE WORLDS. ONE IDENTITY.</p>
 
       </div>
 
+
       <div class="collection-categories">
 
-        <a href="#winter" class="category-link">
-          <span>01</span>
+
+        <!-- WINTER CARD -->
+        <button
+          type="button"
+          class="category-link winter-category"
+          onclick="openCollection('winter')"
+        >
+
+          <span class="category-number">01</span>
+
           <h3>WINTER EDITION</h3>
-          <p>Elevated essentials for colder days.</p>
-          <span class="category-explore">EXPLORE COLLECTION →</span>
-        </a>
 
-        <a href="#summer" class="category-link">
-          <span>02</span>
+          <p>
+            Elevated essentials for colder days.
+          </p>
+
+          <span class="category-explore">
+            EXPLORE COLLECTION →
+          </span>
+
+        </button>
+
+
+        <!-- SUMMER CARD -->
+        <button
+          type="button"
+          class="category-link summer-category"
+          onclick="openCollection('summer')"
+        >
+
+          <span class="category-number">02</span>
+
           <h3>SUMMER EDITION</h3>
-          <p>Contemporary silhouettes for warmer days.</p>
-          <span class="category-explore">EXPLORE COLLECTION →</span>
-        </a>
 
-        <a href="#accessories" class="category-link">
-          <span>03</span>
-          <h3>ACCESSORIES</h3>
-          <p>The finishing details of VÉRANE.</p>
-          <span class="category-explore">EXPLORE COLLECTION →</span>
-        </a>
+          <p>
+            Contemporary silhouettes for warmer days.
+          </p>
+
+          <span class="category-explore">
+            EXPLORE COLLECTION →
+          </span>
+
+        </button>
+
+
+        <!-- NOIR CARD -->
+        <button
+          type="button"
+          class="category-link noir-category"
+          onclick="openCollection('accessories')"
+        >
+
+          <span class="category-number">03</span>
+
+          <h3>NOIR ACCESSORIES</h3>
+
+          <p>
+            The finishing details of VÉRANE.
+          </p>
+
+          <span class="category-explore">
+            EXPLORE COLLECTION →
+          </span>
+
+        </button>
+
 
       </div>
 
     </section>
 
 
-    <!-- ===== WINTER EDITION ===== -->
-    <section class="collection" id="winter">
+
+    <!-- WINTER COLLECTION -->
+    <section
+      class="collection winter-collection"
+      id="winter"
+      hidden
+    >
+
+      <div class="collection-top">
+
+        <button
+          type="button"
+          class="back-button"
+          onclick="backToCollections()"
+        >
+          ← BACK TO COLLECTIONS
+        </button>
+
+      </div>
+
 
       <div class="section-heading">
 
@@ -120,21 +193,41 @@
 
         <h2>Winter Edition</h2>
 
-        <p>
-          REFINED COMFORT. TIMELESS DESIGN.
-        </p>
+        <p>REFINED COMFORT. TIMELESS DESIGN.</p>
 
       </div>
 
-      <div class="products" id="winter-products">
+
+      <div
+        class="products"
+        id="winter-products"
+      >
         <!-- Winter products loaded by script.js -->
       </div>
 
     </section>
 
 
-    <!-- ===== SUMMER EDITION ===== -->
-    <section class="collection" id="summer">
+
+    <!-- SUMMER COLLECTION -->
+    <section
+      class="collection summer-collection"
+      id="summer"
+      hidden
+    >
+
+      <div class="collection-top">
+
+        <button
+          type="button"
+          class="back-button"
+          onclick="backToCollections()"
+        >
+          ← BACK TO COLLECTIONS
+        </button>
+
+      </div>
+
 
       <div class="section-heading">
 
@@ -142,42 +235,65 @@
 
         <h2>Summer Edition</h2>
 
-        <p>
-          LIGHTWEIGHT. DISTINCTIVE. ELEVATED.
-        </p>
+        <p>LIGHTWEIGHT. DISTINCTIVE. ELEVATED.</p>
 
       </div>
 
-      <div class="products" id="summer-products">
+
+      <div
+        class="products"
+        id="summer-products"
+      >
         <!-- Summer products loaded by script.js -->
       </div>
 
     </section>
 
 
-    <!-- ===== ACCESSORIES ===== -->
-    <section class="collection" id="accessories">
+
+    <!-- NOIR ACCESSORIES -->
+    <section
+      class="collection noir-collection"
+      id="accessories"
+      hidden
+    >
+
+      <div class="collection-top">
+
+        <button
+          type="button"
+          class="back-button"
+          onclick="backToCollections()"
+        >
+          ← BACK TO COLLECTIONS
+        </button>
+
+      </div>
+
 
       <div class="section-heading">
 
         <p>VÉRANE COLLECTION 03</p>
 
-        <h2>Accessories</h2>
+        <h2>Noir Accessories</h2>
 
-        <p>
-          THE DETAILS MAKE THE DIFFERENCE.
-        </p>
+        <p>THE DETAILS MAKE THE DIFFERENCE.</p>
 
       </div>
 
-      <div class="products" id="accessories-products">
+
+      <div
+        class="products"
+        id="accessories-products"
+      >
         <!-- Accessories loaded by script.js -->
       </div>
 
     </section>
 
 
-    <!-- ===== ABOUT ===== -->
+
+    <!-- ABOUT -->
     <section class="about" id="about">
 
       <h2>MORE THAN CLOTHING.</h2>
@@ -191,23 +307,30 @@
 
     </section>
 
+
   </main>
 
 
-  <!-- ===== FOOTER ===== -->
+
+  <!-- FOOTER -->
   <footer>
 
     <h2>VÉRANE</h2>
 
     <p>DESIGNED FOR THE DIFFERENT.</p>
 
-    <p>© 2026 VÉRANE. ALL RIGHTS RESERVED.</p>
+    <p>
+      © 2026 VÉRANE. ALL RIGHTS RESERVED.
+    </p>
 
   </footer>
 
 
-  <!-- ===== JAVASCRIPT ===== -->
+
+  <!-- STORE JAVASCRIPT -->
   <script src="script.js"></script>
 
 </body>
+
 </html>
+```
